@@ -1,6 +1,6 @@
 package com.example.myapplication;
-import android.view.View;      // <-- pour "View view"
 
+import android.view.View;
 import android.os.Bundle;
 import android.widget.EditText;
 import android.widget.RadioGroup;
@@ -14,11 +14,11 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
-    EditText editnom, editprenom, editadresse, editmail, edittelephone;
-    RadioGroup radiogroup;
-    Button btnEnregistrer;
+    private EditText editnom, editprenom, editadresse, editmail, edittelephone, editcode;
+    private RadioButton radioPharma , radioGener ,radioDentis, radioBiolo;
+    private SQLiteDataBaseHelper db;
 
-    SQLiteDataBaseHelper db;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -28,27 +28,52 @@ public class MainActivity extends AppCompatActivity {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
-
+            });
         editnom = findViewById(R.id.editnom);
         editprenom = findViewById(R.id.editprenom);
         editadresse = findViewById(R.id.editadresse);
         editmail = findViewById(R.id.editmail);
         edittelephone = findViewById(R.id.edittelephone);
-        radiogroup = findViewById(R.id.radiogroup);
-        btnEnregistrer = findViewById(R.id.Enregistrer);
-        public void Enregistrer (View view){
+        radioPharma = findViewById(R.id.Rpharmacien);
+        radioGener = findViewById(R.id.Rgeneraliste);
+        radioDentis = findViewById(R.id.Rdentiste);
+        radioBiolo = findViewById(R.id.Rbiologiste);
+        editcode = findViewById(R.id.editcode);
+        db = new SQLiteDataBaseHelper(this);
+
+
+
+    }
+        public void Enregistrerpro(View view){
+            String type="anasse";
+            if (radioBiolo.isChecked()){
+                type= "Biologiste" ;
+
+            }
+            if (radioDentis.isChecked()){
+                 type= "Dentiste" ;
+
+            }
+            if (radioGener.isChecked()){
+                 type= "Generaliste" ;
+
+            }
+            if (radioPharma.isChecked()){
+                 type= "Pharmacien " ;
+
+            }
+            String nom =(editnom.getText().toString());
+            String prenom =(editprenom.getText().toString());
+            String adresse =(editadresse.getText().toString());
+            String numero =(edittelephone.getText().toString());
+            String mail =(editmail.getText().toString());
+            String code =(editcode.getText().toString());
 
 
 
 
-
-            db.insertData_pro( editnom.getText().toString(), editprenom.getText().toString(),editadresse.getText().toString (),editmail.getText().toString(),edittelephone.getText().toString();
-
-
+            db.insertData_pro(nom,prenom,type,adresse,mail,numero,code);
 
         }
 
-
-        });
-    }
 }

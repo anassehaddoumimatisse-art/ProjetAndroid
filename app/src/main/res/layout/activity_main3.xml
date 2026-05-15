@@ -34,6 +34,7 @@
 
 
             <Button
+                android:onClick="afficheplanni"
                 android:id="@+id/btnAfficherplanning"
                 android:text="Afficher planning"
                 android:layout_width="match_parent"
