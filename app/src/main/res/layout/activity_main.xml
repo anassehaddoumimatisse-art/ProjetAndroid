@@ -137,9 +137,24 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
 
-
         </LinearLayout>
 
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:text="code postale :"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <EditText
+                android:id="@+id/editcode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+        </LinearLayout>
         <LinearLayout
             android:orientation="horizontal"
             android:layout_width="match_parent"
@@ -147,7 +162,7 @@
 
 
             <Button
-                android:onClick="Enregistrer"
+                android:onClick="Enregistrerpro"
                 android:id="@+id/Enregistrer"
                 android:text="Enregistrer"
                 android:layout_width="match_parent"

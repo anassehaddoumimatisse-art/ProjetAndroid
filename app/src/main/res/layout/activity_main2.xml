@@ -51,6 +51,7 @@
 
 
         <Button
+            android:onClick="affichepro"
             android:id="@+id/btnAfficherPro"
             android:text="Afficher professionnel"
             android:layout_width="match_parent"

@@ -1,25 +1,26 @@
 package com.example.myapplication;
 
 import android.os.Bundle;
-
+import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.CalendarView;
+import android.widget.EditText;
+import android.widget.Spinner;
+import android.database.Cursor;
+import java.util.ArrayList;
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import android.widget.CalendarView;
-import android.widget.EditText;
-import android.widget.Spinner;
-import android.widget.CalendarView;
-import android.widget.ArrayAdapter;
-import java.util.ArrayList;
 
 public class MainActivity1 extends AppCompatActivity {
-    CalendarView calendrierRdv;
-    EditText editheure;
-    Spinner spinnerprofessionnel;
-    SQLiteDataBaseHelper db;
-    String dateChoisie;
+   private EditText ediHeure;
+   private CalendarView calendarView ;
+   private String cuRDate ;
+   private SQLiteDataBaseHelper db ;
+   Spinner spin ;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -29,31 +30,38 @@ public class MainActivity1 extends AppCompatActivity {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
-
         });
-        calendrierRdv = findViewById(R.id.calendrierRdv);
-        editheure = findViewById(R.id.editheure);
-        spinnerprofessionnel = findViewById(R.id.spinnerprofessionnel);
-
         db = new SQLiteDataBaseHelper(this);
-
-        calendrierRdv.setOnDateChangeListener(new CalendarView.OnDateChangeListener() {
+        ediHeure= findViewById(R.id.editheure);
+        calendarView =findViewById(R.id.calendrierRdv);
+        spin =findViewById(R.id.spinnerprofessionnel);
+        calendarView.setOnDateChangeListener(new CalendarView.OnDateChangeListener() {
             @Override
-            public void onSelectedDayChange(CalendarView view, int year, int month, int dayOfMonth) {
-                dateChoisie = dayOfMonth + "/" + (month + 1) + "/" + year;
-            }
+            public void onSelectedDayChange(@NonNull CalendarView view, int year, int month, int dayOfMonth) {
+                cuRDate = String.valueOf(dayOfMonth)+"/"+ String.valueOf(month+1);
+            } //dès que l’écran démarre, le calendrier doit écouter les changements de date”.
+
         });
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
-                android.R.layout.simple_spinner_item, list);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinnerprofessionnel.setAdapter(adapter);
 
     }
-    public void prendreRdv(View view) {
-        String heure = editheure.getText().toString();
-        int professionnelId = spinnerprofessionnel.getSelectedItemPosition() + 1; // ID approximatif
+    public void prendrerdv(View view) {
+        String heure = (ediHeure.getText().toString());
+        Cursor cursor = db.getAllData();
+        ArrayList<String> professionnels = new ArrayList<>();
+        while (cursor.moveToNext()) { // on parcour le cursor et pour chaque ligne on prend la premiere valeur
 
-        db.insertData_rdv(dateChoisie, heure, professionnelId);
+            String nom = cursor.getString(1);
+            String prenom = cursor.getString(2);
+            String type = cursor.getString(3);
+            professionnels.add(nom +" "+prenom+" "+type);
 
+        }
+        ArrayAdapter<String> rrdv = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item,professionnels
+        );
+        rrdv.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+           spin.setAdapter(rrdv);
+           String professionnel = spin.getSelectedItem().toString();
+        db.insertData_rdv(cuRDate,heure,professionnel);
 
+    }
 }
