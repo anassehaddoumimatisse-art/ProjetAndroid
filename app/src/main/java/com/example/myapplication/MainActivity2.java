@@ -6,6 +6,7 @@ import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.Spinner;
+import android.content.Intent;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -50,7 +51,8 @@ public class MainActivity2 extends AppCompatActivity {
         );
         x.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spin.setAdapter(x);
-
+        Intent intent = new Intent(MainActivity2.this, MainActivity3.class);
+        startActivity(intent);
 
 
     }

@@ -1,4 +1,5 @@
 package com.example.myapplication;
+import android.content.Intent;
 
 import android.os.Bundle;
 import android.view.View;
@@ -35,17 +36,8 @@ public class MainActivity1 extends AppCompatActivity {
         ediHeure= findViewById(R.id.editheure);
         calendarView =findViewById(R.id.calendrierRdv);
         spin =findViewById(R.id.spinnerprofessionnel);
-        calendarView.setOnDateChangeListener(new CalendarView.OnDateChangeListener() {
-            @Override
-            public void onSelectedDayChange(@NonNull CalendarView view, int year, int month, int dayOfMonth) {
-                cuRDate = String.valueOf(dayOfMonth)+"/"+ String.valueOf(month+1);
-            } //dès que l’écran démarre, le calendrier doit écouter les changements de date”.
 
-        });
 
-    }
-    public void prendrerdv(View view) {
-        String heure = (ediHeure.getText().toString());
         Cursor cursor = db.getAllData();
         ArrayList<String> professionnels = new ArrayList<>();
         while (cursor.moveToNext()) { // on parcour le cursor et pour chaque ligne on prend la premiere valeur
@@ -59,9 +51,32 @@ public class MainActivity1 extends AppCompatActivity {
         ArrayAdapter<String> rrdv = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item,professionnels
         );
         rrdv.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-           spin.setAdapter(rrdv);
+        spin.setAdapter(rrdv);
+
+
+
+
+
+
+
+
+
+
+        calendarView.setOnDateChangeListener(new CalendarView.OnDateChangeListener() {
+            @Override
+            public void onSelectedDayChange(@NonNull CalendarView view, int year, int month, int dayOfMonth) {
+                cuRDate = String.valueOf(dayOfMonth)+"/"+ String.valueOf(month+1);
+            }
+
+        } );
+
+    }
+    public void prendrerdv(View view) {
+        String heure = (ediHeure.getText().toString());
+
            String professionnel = spin.getSelectedItem().toString();
         db.insertData_rdv(cuRDate,heure,professionnel);
-
+        Intent intent = new Intent(MainActivity1.this, MainActivity2.class);
+        startActivity(intent);
     }
 }
