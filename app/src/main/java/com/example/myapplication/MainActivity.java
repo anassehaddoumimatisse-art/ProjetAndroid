@@ -1,5 +1,5 @@
 package com.example.myapplication;
-
+import android.content.Intent;
 import android.view.View;
 import android.os.Bundle;
 import android.widget.EditText;
@@ -12,7 +12,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-
+// maintenant a zzzzoubir
 public class MainActivity extends AppCompatActivity {
     private EditText editnom, editprenom, editadresse, editmail, edittelephone, editcode;
     private RadioButton radioPharma , radioGener ,radioDentis, radioBiolo;
@@ -45,7 +45,7 @@ public class MainActivity extends AppCompatActivity {
 
     }
         public void Enregistrerpro(View view){
-            String type="anasse";
+            String type=" ";
             if (radioBiolo.isChecked()){
                 type= "Biologiste" ;
 
@@ -74,6 +74,9 @@ public class MainActivity extends AppCompatActivity {
 
             db.insertData_pro(nom,prenom,type,adresse,mail,numero,code);
 
+            Intent intent = new Intent(MainActivity.this, MainActivity1.class);
+            startActivity(intent);
         }
+
 
 }
